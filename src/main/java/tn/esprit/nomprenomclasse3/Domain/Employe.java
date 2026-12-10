@@ -1,5 +1,6 @@
 package tn.esprit.nomprenomclasse3.Domain;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -27,7 +28,7 @@ import lombok.experimental.FieldDefaults;
 public class Employe {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    long idEmploye;
+    Long idEmploye;
 
     String nom;
     String prenom;
@@ -35,8 +36,9 @@ public class Employe {
     @Enumerated(EnumType.STRING)
     RoleEmploye role;
 
+    // Côté propriétaire : porte la clé étrangère agence_id_agence
     @ManyToOne
+    @JsonBackReference
     @ToString.Exclude
     Agence agence;
-
 }

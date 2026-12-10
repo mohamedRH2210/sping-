@@ -1,5 +1,6 @@
 package tn.esprit.nomprenomclasse3.Domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -28,7 +29,7 @@ import java.util.List;
 public class Client {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    long idClient;
+    Long idClient;
 
     String nom;
     String prenom;
@@ -38,10 +39,12 @@ public class Client {
     LocalDate dateInscription;
 
     @OneToMany(mappedBy = "client")
+    @JsonIgnore
     @ToString.Exclude
     List<Reservation> reservations;
 
     @OneToMany(mappedBy = "client")
+    @JsonIgnore
     @ToString.Exclude
     List<Contrat> contrats;
 }

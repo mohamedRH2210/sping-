@@ -1,5 +1,6 @@
 package tn.esprit.nomprenomclasse3.Domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
@@ -9,7 +10,10 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 import lombok.experimental.FieldDefaults;
+
+import java.util.HashSet;
 import java.util.Set;
+
 @Entity
 @Getter
 @Setter
@@ -21,9 +25,14 @@ import java.util.Set;
 public class Equipement {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    long idEquipement;
+    Long idEquipement;
 
     String libelle;
-    @ManyToMany (mappedBy = "equipements")
-    Set<Vehicule> vehicules;
+
+    // Côté inverse : la table de jointure vehicule_equipement est gérée par Vehicule
+    @ManyToMany(mappedBy = "equipements")
+    @JsonIgnore
+    @ToString.Exclude
+    @Builder.Default
+    Set<Vehicule> vehicules = new HashSet<>();
 }
